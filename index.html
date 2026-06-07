@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>KLC | متجر الكالستنكس الأول</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #e60000;       /* الأحمر الرياضي */
+            --dark: #0a0a0a;          /* الأسود الفخم */
+            --light: #ffffff;         /* الأبيض */
+            --bg-gray: #fcfcfc;
+            --border: #eef0f2;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent; /* إزالة الوميض الأزرق عند الضغط في الموبايل */
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--text-main);
+            padding-top: 70px;    /* مساحة للهيدر العلوي */
+            padding-bottom: 70px; /* مساحة للشريط السفلي في الموبايل */
+        }
+
+        /* الهيدر العلوي للموبايل (Top Header) */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 12px 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        /* قائمة التنقل العادية للكمبيوتر (تختفي في الموبايل) */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .nav-links a.active, .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* زر السلة العلوي والسفلي */
+        .cart-trigger {
+            position: relative;
+            cursor: pointer;
+            background: var(--dark);
+            color: var(--light);
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .cart-counter {
+            position: absolute;
+            top: -6px;
+            left: -6px;
+            background-color: var(--primary);
+            color: var(--light);
+            font-size: 0.75rem;
+            font-weight: 900;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--light);
+        }
+
+        /* 📱 شريط التنقل السفلي المثبت للموبايل فقط (Bottom Mobile Navigation) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 1000;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .bottom-nav-item i {
+            font-size: 1.3rem;
+            margin-bottom: 2px;
+        }
+
+        .bottom-nav-item.active, .bottom-nav-item:hover {
+            color: var(--primary);
+        }
+
+        /* البانر الرئيسي المتجاوب */
+        #home {
+            padding: 60px 20px;
+            background: radial-gradient(circle at left, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.95) 80%), 
+                        url('https://images.unsplash.com/photo-1598971639058-fab3c3109a00?ixlib=rb-4.0.3') center/cover no-repeat;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        /* الأقسام والعناوين */
+        .section-header {
+            text-align: center;
+            margin: 40px 20px 30px 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 900;
+        }
+
+        .section-header h2 span {
+            color: var(--primary);
+        }
+
+        /* كروت المنتجات الاحترافية المجهزة للصور */
+        #products {
+            padding: 20px 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: var(--light);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-img-container {
+            width: 100%;
+            height: 250px;
+            background-color: #f7f7f7;
+            overflow: hidden;
+        }
+
+        .product-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-details {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .features-list li {
+            font-size: 0.95rem;
+            color: #444;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .features-list li i {
+            color: #28a745;
+        }
+
+        .purchase-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+        }
+
+        .price-tag .amount {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .price-tag .currency {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--dark);
+            color: var(--light);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--primary);
+        }
+
+        /* قسم من نحن */
+        #about {
+            padding: 60px 20px;
+            background: var(--bg-gray);
+            text-align: center;
+        }
+
+        .about-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--light);
+            border-radius: 20px;
+            padding: 30px 20px;
+            border: 1px solid var(--border);
+        }
+
+        .about-card p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .statement-banner {
+            background: var(--dark);
+            color: var(--light);
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            border-right: 4px solid var(--primary);
+        }
+
+        /* قسم تواصل معنا */
+        #contact {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-method-card {
+            background: var(--bg-gray);
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: var(--light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--primary);
+        }
+
+        .contact-details h4 {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .contact-details a {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--dark);
+            text-decoration: none;
+        }
+
+        .social-showcase {
+            background: var(--dark);
+            color: var(--light);
+            padding: 35px 20px;
+            border-radius: 24px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .social-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-circle-btn {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.1);
+            color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            text-decoration: none;
+        }
+
+        /* سلة المشتريات المتجاوبة بالكامل الذكية للموبايل */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            display: none;
+        }
+
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 420px;
+            max-width: 100%;
+            height: 100vh;
+            background-color: var(--light);
+            z-index: 2000;
+            transition: left 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open {
+            left: 0;
+        }
+
+        .cart-sidebar.open + .cart-overlay {
+            display: block;
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+
+        .cart-body {
+            padding: 20px;
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border);
+            gap: 10px;
+        }
+
+        .cart-item-details h5 {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .cart-item-details p {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg-gray);
+        }
+
+        .quantity-controls button {
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quantity-controls span {
+            width: 30px;
+            text-align: center;
+            font-weight: 700;
+        }
+
+        .delete-item-btn {
+            background: none;
+            border: none;
+            color: #ff3333;
+            font-size: 1rem;
+            padding: 5px;
+        }
+
+        /* فورم طلب العميل الفخم داخل السلة */
+        .cart-footer {
+            padding: 20px;
+            background: var(--bg-gray);
+            border-top: 1px solid var(--border);
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checkout-form input, .checkout-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .checkout-form input:focus, .checkout-form textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .submit-checkout-btn {
+            background-color: #25D366;
+            color: var(--light);
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #777;
+            text-align: center;
+            padding: 25px 20px;
+            font-size: 0.85rem;
+        }
+
+        /* 📱 شاشات الموبايل (Media Queries) */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* إخفاء هيدر الكمبيوتر */
+            }
+            .bottom-nav {
+                display: flex; /* إظهار الشريط السفلي المريح */
+            }
+            .cart-sidebar {
+                width: 100%; /* السلة تفتح كامل الشاشة في الموبايل */
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="navbar">
+            <a href="#home" class="logo">KLC<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">الرئيسية</a></li>
+                <li><a href="#products">الادوات</a></li>
+                <li><a href="#about">من نحن</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+            <div class="cart-trigger" onclick="toggleCart(true)">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-counter" id="globalCartCount">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active" onclick="setActiveNav(this)">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#products" class="bottom-nav-item" onclick="setActiveNav(this)">
+            <i class="fas fa-dumbbell"></i>
+            <span>الأدوات</span>
+        </a>
+        <a href="#about" class="bottom-nav-item" onclick="setActiveNav(this)">
+            <i class="fas fa-users"></i>
+            <span>من نحن</span>
+        </a>
+        <a href="#contact" class="bottom-nav-item" onclick="setActiveNav(this)">
+            <i class="fas fa-phone-alt"></i>
+            <span>تواصل</span>
+        </a>
+        <a href="javascript:void(0)" class="bottom-nav-item" onclick="toggleCart(true)">
+            <i class="fas fa-shopping-cart"></i>
+            <span>السلة</span>
+        </a>
+    </div>
+
+    <section id="home">
+        <div class="hero-content">
+            <h1>أقوى معدات <span>الكالستنكس</span> في مصر بمواصفات دولية</h1>
+            <p>صُممت أدواتنا ومحطاتنا الرياضية بالاعتماد على دراسات هندسية دقيقة لتمنحك أقصى درجات الثبات والتحمل العالي.</p>
+            <button class="add-to-cart-btn" onclick="window.location.href='#products'" style="margin: 0 auto;">تصفح المعدات الآن</button>
+        </div>
+    </section>
+
+    <section id="products">
+        <div class="section-header">
+            <h2>أدوات <span>الـ Calisthenics</span></h2>
+            <p>اضغط إضافة للسلة لطلب أي أداة فوراً</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="fhoto/متوازي حائط.jpg" alt="متوازى حائط">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">متوازى حائط</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> البعد عن الحائط: 60 سم لحركة مريحة</li>
+                        <li><i class="fas fa-check-circle"></i> قطر الماسورة: 41 مم لقبضة ثابتة</li>
+                        <li><i class="fas fa-check-circle"></i> تصميم حديد قوي وثبات ممتاز</li>
+                        <li><i class="fas fa-shield-alt" style="color:var(--primary)"></i> دهان فرن إلكترواستاتيك مقاوم للصدأ</li>
+                    </ul>
+                    <div class="purchase-row">
+                        <div class="price-tag">
+                            <span class="amount">1550</span> <span class="currency">ج.م</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addItemToCart('متوازى حائط', 1550)">
+                            إضافة <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="fhoto/عقلة حائط.png" alt="عقلة حائط">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">عقلة حائط</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> البعد عن الحائط: 90 سم لحرية حركة مثالية</li>
+                        <li><i class="fas fa-check-circle"></i> العرض: 110 سم لمختلف القبضات</li>
+                        <li><i class="fas fa-check-circle"></i> سمك الماسورة: 3 ملي لمقاومة أعلى</li>
+                        <li><i class="fas fa-check-circle"></i> قوة تحمل آمنة تصل حتى 200 كجم</li>
+                        <li><i class="fas fa-shield-alt" style="color:var(--primary)"></i> دهان فرن لمنع الصدأ والتقشير</li>
+                    </ul>
+                    <div class="purchase-row">
+                        <div class="price-tag">
+                            <span class="amount">2380</span> <span class="currency">ج.م</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addItemToCart('عقلة حائط', 2380)">
+                            إضافة <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="fhoto/متوازي حر.jpeg" alt="متوازي حر">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">متوازي حر</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> الارتفاع: 110 سم يناسب جميع الأطوال</li>
+                        <li><i class="fas fa-check-circle"></i> العرض: 90 سم يوفر ثبات عالي</li>
+                        <li><i class="fas fa-check-circle"></i> السمك الفعلي للهيكل: 2 ملي</li>
+                        <li><i class="fas fa-check-circle"></i> الماسورة: 5 سم لقبضة مريحة</li>
+                        <li><i class="fas fa-shield-alt" style="color:var(--primary)"></i> دهان فرن الكترو استاتيك أصلي</li>
+                    </ul>
+                    <div class="purchase-row">
+                        <div class="price-tag">
+                            <span class="amount">2850</span> <span class="currency">ج.م</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addItemToCart('متوازي حر', 2850)">
+                            إضافة <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-img-container">
+                    <img src="fhoto/بارليت حديد.jpeg" alt="متوازي أرضي">
+                </div>
+                <div class="product-details">
+                    <h3 class="product-title">بارليت حديد</h3>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check-circle"></i> تصميم بقطر ماسورة احترافي 42 مم</li>
+                        <li><i class="fas fa-check-circle"></i> الأبعاد: عرض 45 سم وارتفاع 30 سم</li>
+                        <li><i class="fas fa-shield-alt" style="color:var(--primary)"></i> دهان فرن إلكترواستاتيك ممتاز</li>
+                    </ul>
+                    <div class="purchase-row">
+                        <div class="price-tag">
+                            <span class="amount">1200</span> <span class="currency">ج.م</span>
+                        </div>
+                        <button class="add-to-cart-btn" onclick="addItemToCart('متوازي أرضي', 1200)">
+                            إضافة <i class="fas fa-cart-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="about-card">
+            <h2 style="margin-bottom: 15px;">من نحن</h2>
+            <p>
+                براند <strong>KLC</strong> هو الاسم الرائد لتوفير وصناعة أدوات ومحطات رياضة الكالستنكس الاحترافية في مصر. نصنع منتجاتنا بمواصفات حديدية صلبة واستخدام أحدث خطوط الدهان الإلكترواستاتيك الحراري المقاوم للخدوش لتستمر معك مدى الحياة.
+            </p>
+            <div class="statement-banner">
+                💥 تم تصميم هذه الأدوات لتكون شريكك الأمثل في تحقيق أهدافك الرياضية! 💥
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="contact-grid">
+            <div class="contact-method-card">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <div class="contact-details">
+                    <h4>رقم الهاتف</h4>
+                    <a href="tel:01289854985">01289854985</a>
+                </div>
+            </div>
+
+            <div class="contact-method-card">
+                <div class="contact-icon" style="color: #25D366;"><i class="fab fa-whatsapp"></i></div>
+                <div class="contact-details">
+                    <h4>واتساب المبيعات</h4>
+                    <a href="https://wa.me/201289854985" target="_blank">01289854985</a>
+                </div>
+            </div>
+
+            <div class="social-showcase">
+                <h3>تابعنا على حساباتنا الرسمية</h3>
+                <div class="social-buttons">
+                    <a href="https://www.tiktok.com/@klc_11?_r=1&_t=ZS-96y3SNULr5c" target="_blank" class="social-circle-btn"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://www.instagram.com/klc_calisthenics" target="_blank" class="social-circle-btn"><i class="fab fa-instagram"></i></a>
+                    <a href="https://wa.me/201289854985" target="_blank" class="social-circle-btn"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="sidebarCart">
+        <div class="cart-header">
+            <h3>سلة المشتريات (<span id="countInTitle">0</span>)</h3>
+            <button class="close-cart-btn" onclick="toggleCart(false)"><i class="fas fa-times"></i></button>
+        </div>
+        
+        <div class="cart-body" id="sidebarCartContent">
+            <p class="empty-message">السلة فارغة حالياً.</p>
+        </div>
+
+        <div class="cart-footer" id="sidebarCartFooter" style="display: none;">
+            <div class="total-row">
+                <span>الإجمالي:</span>
+                <span id="sidebarTotalAmount">0 ج.م</span>
+            </div>
+            
+            <form class="checkout-form" onsubmit="executeWhatsappOrder(event)">
+                <input type="text" id="buyerName" placeholder="الاسم الكامل للمستلم" required>
+                <input type="tel" id="buyerPhone" placeholder="رقم الموبايل للتواصل" required>
+                <input type="text" id="buyerAddress" placeholder="المحافظة والعنوان بالتفصيل" required>
+                <textarea id="buyerNotes" rows="2" placeholder="ملاحظات الشحن والتوصيل (اختياري)..."></textarea>
+                
+                <button type="submit" class="submit-checkout-btn">
+                    إرسال الطلب عبر الواتساب <i class="fab fa-whatsapp"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart(false)"></div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 لمتجر <strong>KLC</strong></p>
+        <h5>Designed by Ahmed Ehab 01028371799</h5>
+    </footer>
+
+    <script>
+        let shoppingCart = [];
+
+        // تشغيل التنقل التفاعلي للشريط السفلي في الموبايل
+        function setActiveNav(element) {
+            const items = document.querySelectorAll('.bottom-nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // فتح وإغلاق السلة الجانبية
+        function toggleCart(open) {
+            const sidebar = document.getElementById('sidebarCart');
+            if (open) {
+                sidebar.classList.add('open');
+            } else {
+                sidebar.classList.remove('open');
+            }
+        }
+
+        // إضافة منتج للسلة
+        function addItemToCart(name, price) {
+            const foundItem = shoppingCart.find(item => item.name === name);
+            if (foundItem) {
+                foundItem.qty += 1;
+            } else {
+                shoppingCart.push({ name: name, price: price, qty: 1 });
+            }
+            renderCartStructure();
+            toggleCart(true); // تفتح السلة تلقائياً فوراً لرؤية المنتجات
+        }
+
+        // زيادة ونقصان الكمية داخل السلة
+        function changeQty(name, amount) {
+            const targetItem = shoppingCart.find(item => item.name === name);
+            if (targetItem) {
+                targetItem.qty += amount;
+                if (targetItem.qty <= 0) {
+                    shoppingCart = shoppingCart.filter(item => item.name !== name);
+                }
+                renderCartStructure();
+            }
+        }
+
+        // حذف كلي للمنتج من السلة
+        function deleteProduct(name) {
+            shoppingCart = shoppingCart.filter(item => item.name !== name);
+            renderCartStructure();
+        }
+
+        // بناء وعرض السلة ديناميكياً
+        function renderCartStructure() {
+            const container = document.getElementById('sidebarCartContent');
+            const globalCounter = document.getElementById('globalCartCount');
+            const titleCounter = document.getElementById('countInTitle');
+            const footerSection = document.getElementById('sidebarCartFooter');
+            const totalPlaceholder = document.getElementById('sidebarTotalAmount');
+
+            let totalCount = shoppingCart.reduce((acc, current) => acc + current.qty, 0);
+            globalCounter.innerText = totalCount;
+            titleCounter.innerText = totalCount;
+
+            if (shoppingCart.length === 0) {
+                container.innerHTML = '<p class="empty-message">السلة فارغة حالياً.</p>';
+                footerSection.style.display = 'none';
+                return;
+            }
+
+            container.innerHTML = '';
+            let finalPrice = 0;
+
+            shoppingCart.forEach(product => {
+                const productCost = product.price * product.qty;
+                finalPrice += productCost;
+
+                const element = document.createElement('div');
+                element.classList.add('cart-item');
+                element.innerHTML = `
+                    <div class="cart-item-details">
+                        <h5>${product.name}</h5>
+                        <p>${productCost} ج.م</p>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <div class="quantity-controls">
+                            <button type="button" onclick="changeQty('${product.name}', 1)">+</button>
+                            <span>${product.qty}</span>
+                            <button type="button" onclick="changeQty('${product.name}', -1)">-</button>
+                        </div>
+                        <button type="button" class="delete-item-btn" onclick="deleteProduct('${product.name}')">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(element);
+            });
+
+            totalPlaceholder.innerText = finalPrice + ' ج.م';
+            footerSection.style.display = 'block';
+        }
+// إرسال البيانات المنسقة مباشرة لرقم الواتساب 
+function executeWhatsappOrder(event) { 
+    event.preventDefault();
+
+    const name = document.getElementById('buyerName').value.trim(); 
+    const phone = document.getElementById('buyerPhone').value.trim(); 
+    const location = document.getElementById('buyerAddress').value.trim();
+    const messageNotes = document.getElementById('buyerNotes').value.trim() || "لا توجد ملاحظات إضافية.";
+
+    if (!name || !phone || !location) {
+        alert("برجاء ملء البيانات الأساسية (الاسم، الهاتف، العنوان) لإتمام الطلب.");
+        return;
+    }
+
+    let itemsReport = "";
+    let cartTotalSum = 0;
+
+    shoppingCart.forEach((item, index) => {
+        const cost = item.price * item.qty;
+        cartTotalSum += cost;
+        itemsReport += ` 🔸 *${item.name}* | العدد: [ ${item.qty} ] | السعر: ${cost} ج.م\n`;
+    });
+
+    const targetWhatsappNumber = "201289854985"; // تم تعديل الصيغة الدولية هنا لضمان الإرسال المباشر بدون مشاكل
+    
+    let finalText = `🔥 *طلب جديد من متجر KLC* 🔥\n\n`;
+    finalText += `👤 *اسم العميل:* ${name}\n`;
+    finalText += `📞 *رقم الهاتف:* ${phone}\n`;
+    finalText += `📍 *العنوان:* ${location}\n`;
+    finalText += `📝 *ملاحظات:* ${messageNotes}\n\n`;
+    finalText += `🛒 *المشتريات:*\n${itemsReport}\n`;
+    finalText += `💰 *الإجمالي الكلي:* *${cartTotalSum} ج.م*\n\n`;
+    finalText += `⚙️ _تم إنشاء الطلب بنجاح عبر الموقع_`;
+
+    // استخدام encodeURIComponent لتشفير النص بشكل آمن تماماً للروابط
+    const whatsappUrl = `https://api.whatsapp.com/send?phone=${targetWhatsappNumber}&text=${encodeURIComponent(finalText)}`;
+
+    // فتح الرابط في نافذة جديدة
+    window.open(whatsappUrl, '_blank');
+}
+    </script>
+</body>
+</html>
